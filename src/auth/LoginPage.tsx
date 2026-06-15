@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { Radio, Loader2 } from "lucide-react";
-import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { Radio, Loader2, PlayCircle } from "lucide-react";
+import { supabase, isDemo } from "@/lib/supabase";
 import { friendlyError } from "@/lib/utils";
 import { FieldRow, TextInput } from "@/components/ui/Field";
-import { ConfigMissing } from "@/components/ConfigMissing";
 
 type Mode = "login" | "signup";
 
@@ -15,7 +14,8 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
 
-  if (!isSupabaseConfigured) return <ConfigMissing />;
+  // No backend configured → offer a one-click demo instead of a dead end.
+  if (isDemo) return <DemoGate />;
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -129,6 +129,52 @@ export function LoginPage() {
 
         <p className="mt-6 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
           Alleen jij ziet jouw data
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// Shown when no Supabase backend is configured: enter a fully clickable demo
+// loaded with example data. Nothing is saved to a server.
+function DemoGate() {
+  const [busy, setBusy] = useState(false);
+
+  async function enter() {
+    setBusy(true);
+    // The demo client accepts any credentials and returns a session.
+    await supabase.auth.signInWithPassword({ email: "demo", password: "demo" } as never);
+  }
+
+  return (
+    <div className="flex min-h-screen items-center justify-center p-4">
+      <div className="w-full max-w-sm">
+        <div className="mb-8 flex flex-col items-center text-center">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-signal/30 bg-signal-soft text-signal">
+            <Radio className="h-6 w-6" />
+          </div>
+          <h1 className="font-serif text-3xl text-ink">Command Center</h1>
+          <p className="mt-1 text-sm text-ink-muted">
+            Je situatiekamer voor alles rond de stream.
+          </p>
+        </div>
+
+        <div className="panel p-6 text-center">
+          <span className="chip border-signal/30 bg-signal-soft text-signal">Demo-modus</span>
+          <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+            Er is geen database gekoppeld, dus je bekijkt een demo met
+            voorbeelddata. Klik gerust overal doorheen — je kunt streams,
+            clips, taken en notities aanmaken en bewerken. Wijzigingen blijven
+            in dit browservenster en worden niet bewaard.
+          </p>
+          <button className="btn-primary mt-5 w-full" onClick={enter} disabled={busy}>
+            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <PlayCircle className="h-4 w-4" />}
+            Demo openen
+          </button>
+        </div>
+
+        <p className="mt-6 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+          Koppel later Supabase voor echte opslag
         </p>
       </div>
     </div>

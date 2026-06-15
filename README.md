@@ -28,7 +28,26 @@ taken. Donker, premium, in de sfeer van een intelligence-/situatiekamer.
 | Taken | `/taken` | To-do met deadline en prioriteit |
 | Instellingen | `/instellingen` | Format-sjablonen en account |
 
-## Lokaal draaien
+## Demo-modus (zonder Supabase)
+
+Wil je de app alleen even bekijken en testen? Zonder ingestelde Supabase-env
+draait alles automatisch in **demo-modus**: het inlogscherm wordt overgeslagen
+en de app vult zich met realistische voorbeelddata. Je kunt overal doorheen
+klikken en streams, clips, taken en notities aanmaken en bewerken — wijzigingen
+blijven in het browservenster en worden niet naar een server gestuurd. Een chip
+in de balk laat zien dat je in demo-modus zit.
+
+```bash
+npm install
+npm run dev   # geen .env nodig
+```
+
+Op Vercel werkt dit ook: importeer de repo en deploy **zonder**
+environment-variabelen, dan krijg je meteen een klikbare demo. Zodra je later de
+twee Supabase-variabelen toevoegt, schakelt de app over op echte opslag met
+login.
+
+## Lokaal draaien (met echte opslag)
 
 ### 1. Supabase-project opzetten
 
