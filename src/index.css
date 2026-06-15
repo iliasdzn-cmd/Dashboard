@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+
+  /* Design tokens mirrored as CSS variables for non-Tailwind consumers. */
+  --c-base: #0a0c10;
+  --c-panel: #11151b;
+  --c-panel-raised: #161b23;
+  --c-hairline: rgba(148, 163, 184, 0.12);
+  --c-signal: #e0a338;
+  --c-live: #ef4444;
+  --c-ink: #e6e9ef;
+  --c-ink-muted: #9aa3b2;
+}
+
+@layer base {
+  * {
+    border-color: var(--c-hairline);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 80% -10%, rgba(224, 163, 56, 0.05), transparent 60%),
+      linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 34px 34px, 34px 34px;
+    background-attachment: fixed;
+    font-feature-settings: "ss01", "cv01";
+  }
+
+  /* Visible, consistent keyboard focus across the whole app. */
+  :focus-visible {
+    outline: 2px solid var(--c-signal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(224, 163, 56, 0.28);
+    color: #fff;
+  }
+
+  /* Quiet, situation-room scrollbars. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.18);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.32);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-hairline bg-panel shadow-panel;
+  }
+  .panel-raised {
+    @apply rounded-xl border border-hairline bg-panel-raised;
+  }
+
+  .section-title {
+    @apply font-serif text-2xl leading-tight text-ink;
+  }
+
+  .mono-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint;
+  }
+
+  /* Buttons -------------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2
+           text-sm font-medium transition-colors duration-150
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-signal text-base-50 hover:bg-[#eab44e] active:bg-signal-dim;
+  }
+  .btn-secondary {
+    @apply btn border border-hairline bg-panel-raised text-ink hover:border-signal/40 hover:bg-base-300;
+  }
+  .btn-ghost {
+    @apply btn text-ink-muted hover:bg-base-300 hover:text-ink;
+  }
+  .btn-danger {
+    @apply btn border border-live/30 bg-live/10 text-live hover:bg-live/20;
+  }
+  .btn-sm {
+    @apply px-2.5 py-1.5 text-[13px];
+  }
+
+  /* Inputs --------------------------------------------------------------- */
+  .field {
+    @apply w-full rounded-lg border border-hairline bg-base-100 px-3 py-2 text-sm text-ink
+           placeholder:text-ink-faint transition-colors
+           focus:border-signal/50 focus:outline-none focus:ring-1 focus:ring-signal-ring;
+  }
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink-muted;
+  }
+
+  /* Chips ---------------------------------------------------------------- */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5
+           text-[11.5px] font-medium leading-5 whitespace-nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
